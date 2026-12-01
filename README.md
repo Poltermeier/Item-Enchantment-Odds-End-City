@@ -37,10 +37,6 @@ npm run simulate -- diamond_sword at-least unbreaking:3 100000 12108
 
 The browser tests serve a fresh build under the repository subpath. On Linux, use `npx playwright install --with-deps chromium` to install browser dependencies where needed. Set `LOOT_CHROMIUM_PATH` to use an existing compatible Chromium. To regenerate the data, run `npm run import -- 1.21.8`, `npm run import -- 1.21.9`, or `npm run import -- 26.3` with `unzip` installed and then `npm run validate`. Node 24 supports `NODE_USE_ENV_PROXY=1` on proxy-based networks.
 
-## GitHub Pages
-
-In the repository, open **Settings → Pages**, choose **GitHub Actions** as the source, then run **Test and deploy** from the **Actions** tab on `main`. The workflow runs data, engine, integration, and Chromium tests before publishing the explicit `dist/` allowlist. GitHub Pages support for private source repositories depends on the account plan. A public Pages site exposes the deployed files.
-
 ## Model and scope
 
 The calculator sums the probabilities of eligible enchantment paths analytically. It models the two float draws in the level modifier with continuous uniforms and treats random draws and chests as independent. It gives model probabilities for unmodified vanilla chests, without reproducing a world seed. “1 in X” is the expected number of attempts through the first success. It provides no guarantee of finding an item within that many attempts.
