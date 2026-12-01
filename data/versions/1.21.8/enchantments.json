@@ -1,0 +1,1024 @@
+{
+  "aqua_affinity": {
+    "supported": [
+      "diamond_helmet",
+      "iron_helmet"
+    ],
+    "primary": [
+      "diamond_helmet",
+      "iron_helmet"
+    ],
+    "excludes": [],
+    "weight": 2,
+    "maxLevel": 1,
+    "minCost": {
+      "base": 1,
+      "per_level_above_first": 0
+    },
+    "maxCost": {
+      "base": 41,
+      "per_level_above_first": 0
+    }
+  },
+  "bane_of_arthropods": {
+    "supported": [
+      "diamond_sword",
+      "iron_sword"
+    ],
+    "primary": [
+      "diamond_sword",
+      "iron_sword"
+    ],
+    "excludes": [
+      "bane_of_arthropods",
+      "breach",
+      "density",
+      "impaling",
+      "sharpness",
+      "smite"
+    ],
+    "weight": 5,
+    "maxLevel": 5,
+    "minCost": {
+      "base": 5,
+      "per_level_above_first": 8
+    },
+    "maxCost": {
+      "base": 25,
+      "per_level_above_first": 8
+    }
+  },
+  "binding_curse": {
+    "supported": [
+      "diamond_boots",
+      "diamond_chestplate",
+      "diamond_helmet",
+      "diamond_leggings",
+      "iron_boots",
+      "iron_chestplate",
+      "iron_helmet",
+      "iron_leggings"
+    ],
+    "primary": [
+      "diamond_boots",
+      "diamond_chestplate",
+      "diamond_helmet",
+      "diamond_leggings",
+      "iron_boots",
+      "iron_chestplate",
+      "iron_helmet",
+      "iron_leggings"
+    ],
+    "excludes": [],
+    "weight": 1,
+    "maxLevel": 1,
+    "minCost": {
+      "base": 25,
+      "per_level_above_first": 0
+    },
+    "maxCost": {
+      "base": 50,
+      "per_level_above_first": 0
+    }
+  },
+  "blast_protection": {
+    "supported": [
+      "diamond_boots",
+      "diamond_chestplate",
+      "diamond_helmet",
+      "diamond_leggings",
+      "iron_boots",
+      "iron_chestplate",
+      "iron_helmet",
+      "iron_leggings"
+    ],
+    "primary": [
+      "diamond_boots",
+      "diamond_chestplate",
+      "diamond_helmet",
+      "diamond_leggings",
+      "iron_boots",
+      "iron_chestplate",
+      "iron_helmet",
+      "iron_leggings"
+    ],
+    "excludes": [
+      "blast_protection",
+      "fire_protection",
+      "projectile_protection",
+      "protection"
+    ],
+    "weight": 2,
+    "maxLevel": 4,
+    "minCost": {
+      "base": 5,
+      "per_level_above_first": 8
+    },
+    "maxCost": {
+      "base": 13,
+      "per_level_above_first": 8
+    }
+  },
+  "breach": {
+    "supported": [],
+    "primary": [],
+    "excludes": [
+      "bane_of_arthropods",
+      "breach",
+      "density",
+      "impaling",
+      "sharpness",
+      "smite"
+    ],
+    "weight": 2,
+    "maxLevel": 4,
+    "minCost": {
+      "base": 15,
+      "per_level_above_first": 9
+    },
+    "maxCost": {
+      "base": 65,
+      "per_level_above_first": 9
+    }
+  },
+  "channeling": {
+    "supported": [],
+    "primary": [],
+    "excludes": [],
+    "weight": 1,
+    "maxLevel": 1,
+    "minCost": {
+      "base": 25,
+      "per_level_above_first": 0
+    },
+    "maxCost": {
+      "base": 50,
+      "per_level_above_first": 0
+    }
+  },
+  "density": {
+    "supported": [],
+    "primary": [],
+    "excludes": [
+      "bane_of_arthropods",
+      "breach",
+      "density",
+      "impaling",
+      "sharpness",
+      "smite"
+    ],
+    "weight": 5,
+    "maxLevel": 5,
+    "minCost": {
+      "base": 5,
+      "per_level_above_first": 8
+    },
+    "maxCost": {
+      "base": 25,
+      "per_level_above_first": 8
+    }
+  },
+  "depth_strider": {
+    "supported": [
+      "diamond_boots",
+      "iron_boots"
+    ],
+    "primary": [
+      "diamond_boots",
+      "iron_boots"
+    ],
+    "excludes": [
+      "depth_strider",
+      "frost_walker"
+    ],
+    "weight": 2,
+    "maxLevel": 3,
+    "minCost": {
+      "base": 10,
+      "per_level_above_first": 10
+    },
+    "maxCost": {
+      "base": 25,
+      "per_level_above_first": 10
+    }
+  },
+  "efficiency": {
+    "supported": [
+      "diamond_pickaxe",
+      "diamond_shovel",
+      "iron_pickaxe",
+      "iron_shovel"
+    ],
+    "primary": [
+      "diamond_pickaxe",
+      "diamond_shovel",
+      "iron_pickaxe",
+      "iron_shovel"
+    ],
+    "excludes": [],
+    "weight": 10,
+    "maxLevel": 5,
+    "minCost": {
+      "base": 1,
+      "per_level_above_first": 10
+    },
+    "maxCost": {
+      "base": 51,
+      "per_level_above_first": 10
+    }
+  },
+  "feather_falling": {
+    "supported": [
+      "diamond_boots",
+      "iron_boots"
+    ],
+    "primary": [
+      "diamond_boots",
+      "iron_boots"
+    ],
+    "excludes": [],
+    "weight": 5,
+    "maxLevel": 4,
+    "minCost": {
+      "base": 5,
+      "per_level_above_first": 6
+    },
+    "maxCost": {
+      "base": 11,
+      "per_level_above_first": 6
+    }
+  },
+  "fire_aspect": {
+    "supported": [
+      "diamond_sword",
+      "iron_sword"
+    ],
+    "primary": [
+      "diamond_sword",
+      "iron_sword"
+    ],
+    "excludes": [],
+    "weight": 2,
+    "maxLevel": 2,
+    "minCost": {
+      "base": 10,
+      "per_level_above_first": 20
+    },
+    "maxCost": {
+      "base": 60,
+      "per_level_above_first": 20
+    }
+  },
+  "fire_protection": {
+    "supported": [
+      "diamond_boots",
+      "diamond_chestplate",
+      "diamond_helmet",
+      "diamond_leggings",
+      "iron_boots",
+      "iron_chestplate",
+      "iron_helmet",
+      "iron_leggings"
+    ],
+    "primary": [
+      "diamond_boots",
+      "diamond_chestplate",
+      "diamond_helmet",
+      "diamond_leggings",
+      "iron_boots",
+      "iron_chestplate",
+      "iron_helmet",
+      "iron_leggings"
+    ],
+    "excludes": [
+      "blast_protection",
+      "fire_protection",
+      "projectile_protection",
+      "protection"
+    ],
+    "weight": 5,
+    "maxLevel": 4,
+    "minCost": {
+      "base": 10,
+      "per_level_above_first": 8
+    },
+    "maxCost": {
+      "base": 18,
+      "per_level_above_first": 8
+    }
+  },
+  "flame": {
+    "supported": [],
+    "primary": [],
+    "excludes": [],
+    "weight": 2,
+    "maxLevel": 1,
+    "minCost": {
+      "base": 20,
+      "per_level_above_first": 0
+    },
+    "maxCost": {
+      "base": 50,
+      "per_level_above_first": 0
+    }
+  },
+  "fortune": {
+    "supported": [
+      "diamond_pickaxe",
+      "diamond_shovel",
+      "iron_pickaxe",
+      "iron_shovel"
+    ],
+    "primary": [
+      "diamond_pickaxe",
+      "diamond_shovel",
+      "iron_pickaxe",
+      "iron_shovel"
+    ],
+    "excludes": [
+      "fortune",
+      "silk_touch"
+    ],
+    "weight": 2,
+    "maxLevel": 3,
+    "minCost": {
+      "base": 15,
+      "per_level_above_first": 9
+    },
+    "maxCost": {
+      "base": 65,
+      "per_level_above_first": 9
+    }
+  },
+  "frost_walker": {
+    "supported": [
+      "diamond_boots",
+      "iron_boots"
+    ],
+    "primary": [
+      "diamond_boots",
+      "iron_boots"
+    ],
+    "excludes": [
+      "depth_strider",
+      "frost_walker"
+    ],
+    "weight": 2,
+    "maxLevel": 2,
+    "minCost": {
+      "base": 10,
+      "per_level_above_first": 10
+    },
+    "maxCost": {
+      "base": 25,
+      "per_level_above_first": 10
+    }
+  },
+  "impaling": {
+    "supported": [],
+    "primary": [],
+    "excludes": [
+      "bane_of_arthropods",
+      "breach",
+      "density",
+      "impaling",
+      "sharpness",
+      "smite"
+    ],
+    "weight": 2,
+    "maxLevel": 5,
+    "minCost": {
+      "base": 1,
+      "per_level_above_first": 8
+    },
+    "maxCost": {
+      "base": 21,
+      "per_level_above_first": 8
+    }
+  },
+  "infinity": {
+    "supported": [],
+    "primary": [],
+    "excludes": [
+      "infinity",
+      "mending"
+    ],
+    "weight": 1,
+    "maxLevel": 1,
+    "minCost": {
+      "base": 20,
+      "per_level_above_first": 0
+    },
+    "maxCost": {
+      "base": 50,
+      "per_level_above_first": 0
+    }
+  },
+  "knockback": {
+    "supported": [
+      "diamond_sword",
+      "iron_sword"
+    ],
+    "primary": [
+      "diamond_sword",
+      "iron_sword"
+    ],
+    "excludes": [],
+    "weight": 5,
+    "maxLevel": 2,
+    "minCost": {
+      "base": 5,
+      "per_level_above_first": 20
+    },
+    "maxCost": {
+      "base": 55,
+      "per_level_above_first": 20
+    }
+  },
+  "looting": {
+    "supported": [
+      "diamond_sword",
+      "iron_sword"
+    ],
+    "primary": [
+      "diamond_sword",
+      "iron_sword"
+    ],
+    "excludes": [],
+    "weight": 2,
+    "maxLevel": 3,
+    "minCost": {
+      "base": 15,
+      "per_level_above_first": 9
+    },
+    "maxCost": {
+      "base": 65,
+      "per_level_above_first": 9
+    }
+  },
+  "loyalty": {
+    "supported": [],
+    "primary": [],
+    "excludes": [],
+    "weight": 5,
+    "maxLevel": 3,
+    "minCost": {
+      "base": 12,
+      "per_level_above_first": 7
+    },
+    "maxCost": {
+      "base": 50,
+      "per_level_above_first": 0
+    }
+  },
+  "luck_of_the_sea": {
+    "supported": [],
+    "primary": [],
+    "excludes": [],
+    "weight": 2,
+    "maxLevel": 3,
+    "minCost": {
+      "base": 15,
+      "per_level_above_first": 9
+    },
+    "maxCost": {
+      "base": 65,
+      "per_level_above_first": 9
+    }
+  },
+  "lure": {
+    "supported": [],
+    "primary": [],
+    "excludes": [],
+    "weight": 2,
+    "maxLevel": 3,
+    "minCost": {
+      "base": 15,
+      "per_level_above_first": 9
+    },
+    "maxCost": {
+      "base": 65,
+      "per_level_above_first": 9
+    }
+  },
+  "mending": {
+    "supported": [
+      "diamond_boots",
+      "diamond_chestplate",
+      "diamond_helmet",
+      "diamond_leggings",
+      "diamond_pickaxe",
+      "diamond_shovel",
+      "diamond_sword",
+      "iron_boots",
+      "iron_chestplate",
+      "iron_helmet",
+      "iron_leggings",
+      "iron_pickaxe",
+      "iron_shovel",
+      "iron_sword"
+    ],
+    "primary": [
+      "diamond_boots",
+      "diamond_chestplate",
+      "diamond_helmet",
+      "diamond_leggings",
+      "diamond_pickaxe",
+      "diamond_shovel",
+      "diamond_sword",
+      "iron_boots",
+      "iron_chestplate",
+      "iron_helmet",
+      "iron_leggings",
+      "iron_pickaxe",
+      "iron_shovel",
+      "iron_sword"
+    ],
+    "excludes": [],
+    "weight": 2,
+    "maxLevel": 1,
+    "minCost": {
+      "base": 25,
+      "per_level_above_first": 25
+    },
+    "maxCost": {
+      "base": 75,
+      "per_level_above_first": 25
+    }
+  },
+  "multishot": {
+    "supported": [],
+    "primary": [],
+    "excludes": [
+      "multishot",
+      "piercing"
+    ],
+    "weight": 2,
+    "maxLevel": 1,
+    "minCost": {
+      "base": 20,
+      "per_level_above_first": 0
+    },
+    "maxCost": {
+      "base": 50,
+      "per_level_above_first": 0
+    }
+  },
+  "piercing": {
+    "supported": [],
+    "primary": [],
+    "excludes": [
+      "multishot",
+      "piercing"
+    ],
+    "weight": 10,
+    "maxLevel": 4,
+    "minCost": {
+      "base": 1,
+      "per_level_above_first": 10
+    },
+    "maxCost": {
+      "base": 50,
+      "per_level_above_first": 0
+    }
+  },
+  "power": {
+    "supported": [],
+    "primary": [],
+    "excludes": [],
+    "weight": 10,
+    "maxLevel": 5,
+    "minCost": {
+      "base": 1,
+      "per_level_above_first": 10
+    },
+    "maxCost": {
+      "base": 16,
+      "per_level_above_first": 10
+    }
+  },
+  "projectile_protection": {
+    "supported": [
+      "diamond_boots",
+      "diamond_chestplate",
+      "diamond_helmet",
+      "diamond_leggings",
+      "iron_boots",
+      "iron_chestplate",
+      "iron_helmet",
+      "iron_leggings"
+    ],
+    "primary": [
+      "diamond_boots",
+      "diamond_chestplate",
+      "diamond_helmet",
+      "diamond_leggings",
+      "iron_boots",
+      "iron_chestplate",
+      "iron_helmet",
+      "iron_leggings"
+    ],
+    "excludes": [
+      "blast_protection",
+      "fire_protection",
+      "projectile_protection",
+      "protection"
+    ],
+    "weight": 5,
+    "maxLevel": 4,
+    "minCost": {
+      "base": 3,
+      "per_level_above_first": 6
+    },
+    "maxCost": {
+      "base": 9,
+      "per_level_above_first": 6
+    }
+  },
+  "protection": {
+    "supported": [
+      "diamond_boots",
+      "diamond_chestplate",
+      "diamond_helmet",
+      "diamond_leggings",
+      "iron_boots",
+      "iron_chestplate",
+      "iron_helmet",
+      "iron_leggings"
+    ],
+    "primary": [
+      "diamond_boots",
+      "diamond_chestplate",
+      "diamond_helmet",
+      "diamond_leggings",
+      "iron_boots",
+      "iron_chestplate",
+      "iron_helmet",
+      "iron_leggings"
+    ],
+    "excludes": [
+      "blast_protection",
+      "fire_protection",
+      "projectile_protection",
+      "protection"
+    ],
+    "weight": 10,
+    "maxLevel": 4,
+    "minCost": {
+      "base": 1,
+      "per_level_above_first": 11
+    },
+    "maxCost": {
+      "base": 12,
+      "per_level_above_first": 11
+    }
+  },
+  "punch": {
+    "supported": [],
+    "primary": [],
+    "excludes": [],
+    "weight": 2,
+    "maxLevel": 2,
+    "minCost": {
+      "base": 12,
+      "per_level_above_first": 20
+    },
+    "maxCost": {
+      "base": 37,
+      "per_level_above_first": 20
+    }
+  },
+  "quick_charge": {
+    "supported": [],
+    "primary": [],
+    "excludes": [],
+    "weight": 5,
+    "maxLevel": 3,
+    "minCost": {
+      "base": 12,
+      "per_level_above_first": 20
+    },
+    "maxCost": {
+      "base": 50,
+      "per_level_above_first": 0
+    }
+  },
+  "respiration": {
+    "supported": [
+      "diamond_helmet",
+      "iron_helmet"
+    ],
+    "primary": [
+      "diamond_helmet",
+      "iron_helmet"
+    ],
+    "excludes": [],
+    "weight": 2,
+    "maxLevel": 3,
+    "minCost": {
+      "base": 10,
+      "per_level_above_first": 10
+    },
+    "maxCost": {
+      "base": 40,
+      "per_level_above_first": 10
+    }
+  },
+  "riptide": {
+    "supported": [],
+    "primary": [],
+    "excludes": [
+      "channeling",
+      "loyalty"
+    ],
+    "weight": 2,
+    "maxLevel": 3,
+    "minCost": {
+      "base": 17,
+      "per_level_above_first": 7
+    },
+    "maxCost": {
+      "base": 50,
+      "per_level_above_first": 0
+    }
+  },
+  "sharpness": {
+    "supported": [
+      "diamond_sword",
+      "iron_sword"
+    ],
+    "primary": [
+      "diamond_sword",
+      "iron_sword"
+    ],
+    "excludes": [
+      "bane_of_arthropods",
+      "breach",
+      "density",
+      "impaling",
+      "sharpness",
+      "smite"
+    ],
+    "weight": 10,
+    "maxLevel": 5,
+    "minCost": {
+      "base": 1,
+      "per_level_above_first": 11
+    },
+    "maxCost": {
+      "base": 21,
+      "per_level_above_first": 11
+    }
+  },
+  "silk_touch": {
+    "supported": [
+      "diamond_pickaxe",
+      "diamond_shovel",
+      "iron_pickaxe",
+      "iron_shovel"
+    ],
+    "primary": [
+      "diamond_pickaxe",
+      "diamond_shovel",
+      "iron_pickaxe",
+      "iron_shovel"
+    ],
+    "excludes": [
+      "fortune",
+      "silk_touch"
+    ],
+    "weight": 1,
+    "maxLevel": 1,
+    "minCost": {
+      "base": 15,
+      "per_level_above_first": 0
+    },
+    "maxCost": {
+      "base": 65,
+      "per_level_above_first": 0
+    }
+  },
+  "smite": {
+    "supported": [
+      "diamond_sword",
+      "iron_sword"
+    ],
+    "primary": [
+      "diamond_sword",
+      "iron_sword"
+    ],
+    "excludes": [
+      "bane_of_arthropods",
+      "breach",
+      "density",
+      "impaling",
+      "sharpness",
+      "smite"
+    ],
+    "weight": 5,
+    "maxLevel": 5,
+    "minCost": {
+      "base": 5,
+      "per_level_above_first": 8
+    },
+    "maxCost": {
+      "base": 25,
+      "per_level_above_first": 8
+    }
+  },
+  "soul_speed": {
+    "supported": [
+      "diamond_boots",
+      "iron_boots"
+    ],
+    "primary": [
+      "diamond_boots",
+      "iron_boots"
+    ],
+    "excludes": [],
+    "weight": 1,
+    "maxLevel": 3,
+    "minCost": {
+      "base": 10,
+      "per_level_above_first": 10
+    },
+    "maxCost": {
+      "base": 25,
+      "per_level_above_first": 10
+    }
+  },
+  "sweeping_edge": {
+    "supported": [
+      "diamond_sword",
+      "iron_sword"
+    ],
+    "primary": [
+      "diamond_sword",
+      "iron_sword"
+    ],
+    "excludes": [],
+    "weight": 2,
+    "maxLevel": 3,
+    "minCost": {
+      "base": 5,
+      "per_level_above_first": 9
+    },
+    "maxCost": {
+      "base": 20,
+      "per_level_above_first": 9
+    }
+  },
+  "swift_sneak": {
+    "supported": [
+      "diamond_leggings",
+      "iron_leggings"
+    ],
+    "primary": [
+      "diamond_leggings",
+      "iron_leggings"
+    ],
+    "excludes": [],
+    "weight": 1,
+    "maxLevel": 3,
+    "minCost": {
+      "base": 25,
+      "per_level_above_first": 25
+    },
+    "maxCost": {
+      "base": 75,
+      "per_level_above_first": 25
+    }
+  },
+  "thorns": {
+    "supported": [
+      "diamond_boots",
+      "diamond_chestplate",
+      "diamond_helmet",
+      "diamond_leggings",
+      "iron_boots",
+      "iron_chestplate",
+      "iron_helmet",
+      "iron_leggings"
+    ],
+    "primary": [
+      "diamond_chestplate",
+      "iron_chestplate"
+    ],
+    "excludes": [],
+    "weight": 1,
+    "maxLevel": 3,
+    "minCost": {
+      "base": 10,
+      "per_level_above_first": 20
+    },
+    "maxCost": {
+      "base": 60,
+      "per_level_above_first": 20
+    }
+  },
+  "unbreaking": {
+    "supported": [
+      "diamond_boots",
+      "diamond_chestplate",
+      "diamond_helmet",
+      "diamond_leggings",
+      "diamond_pickaxe",
+      "diamond_shovel",
+      "diamond_sword",
+      "iron_boots",
+      "iron_chestplate",
+      "iron_helmet",
+      "iron_leggings",
+      "iron_pickaxe",
+      "iron_shovel",
+      "iron_sword"
+    ],
+    "primary": [
+      "diamond_boots",
+      "diamond_chestplate",
+      "diamond_helmet",
+      "diamond_leggings",
+      "diamond_pickaxe",
+      "diamond_shovel",
+      "diamond_sword",
+      "iron_boots",
+      "iron_chestplate",
+      "iron_helmet",
+      "iron_leggings",
+      "iron_pickaxe",
+      "iron_shovel",
+      "iron_sword"
+    ],
+    "excludes": [],
+    "weight": 5,
+    "maxLevel": 3,
+    "minCost": {
+      "base": 5,
+      "per_level_above_first": 8
+    },
+    "maxCost": {
+      "base": 55,
+      "per_level_above_first": 8
+    }
+  },
+  "vanishing_curse": {
+    "supported": [
+      "diamond_boots",
+      "diamond_chestplate",
+      "diamond_helmet",
+      "diamond_leggings",
+      "diamond_pickaxe",
+      "diamond_shovel",
+      "diamond_sword",
+      "iron_boots",
+      "iron_chestplate",
+      "iron_helmet",
+      "iron_leggings",
+      "iron_pickaxe",
+      "iron_shovel",
+      "iron_sword"
+    ],
+    "primary": [
+      "diamond_boots",
+      "diamond_chestplate",
+      "diamond_helmet",
+      "diamond_leggings",
+      "diamond_pickaxe",
+      "diamond_shovel",
+      "diamond_sword",
+      "iron_boots",
+      "iron_chestplate",
+      "iron_helmet",
+      "iron_leggings",
+      "iron_pickaxe",
+      "iron_shovel",
+      "iron_sword"
+    ],
+    "excludes": [],
+    "weight": 1,
+    "maxLevel": 1,
+    "minCost": {
+      "base": 25,
+      "per_level_above_first": 0
+    },
+    "maxCost": {
+      "base": 50,
+      "per_level_above_first": 0
+    }
+  },
+  "wind_burst": {
+    "supported": [],
+    "primary": [],
+    "excludes": [],
+    "weight": 2,
+    "maxLevel": 3,
+    "minCost": {
+      "base": 15,
+      "per_level_above_first": 9
+    },
+    "maxCost": {
+      "base": 65,
+      "per_level_above_first": 9
+    }
+  }
+}

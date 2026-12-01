@@ -1,0 +1,210 @@
+import {loadData, versions} from './data.js';
+import {createCalculator} from './engine/probability-engine.js';
+import {name, rank, modes} from './ui/format.js';
+import {renderResult} from './ui/results.js';
+
+const el = id => document.getElementById(id);
+const form = el('query');
+const version = el('version');
+const location = el('location');
+const item = el('item');
+const enchantment = el('enchantment');
+const level = el('rank');
+let worker;
+let calculator;
+let data;
+let target = [];
+let available = {};
+let loadId = 0;
+
+function fill(select, options) {
+  select.replaceChildren(...options.map(([value, label]) => new Option(label, value)));
+}
+
+function message(text = '', error = false) {
+  el('status').textContent = text;
+  el('status').classList.toggle('error', error);
+}
+
+function setBusy(busy) {
+  el('calculate').disabled = busy || !calculator;
+  el('share').disabled = !calculator;
+  el('cancel').hidden = !busy;
+  el('results-panel').setAttribute('aria-busy', String(busy));
+}
+
+function resetResult() {
+  setBusy(false);
+  el('result-content').hidden = true;
+  el('empty').hidden = false;
+  message();
+}
+
+function cancelWork() {
+  if (!el('cancel').hidden) {
+    worker?.terminate();
+    worker = undefined;
+  }
+}
+
+function updateRanks() {
+  fill(level, (available[enchantment.value] ?? []).map(l => [l, rank(l)]));
+  level.disabled = !level.options.length;
+  el('add').disabled = level.disabled;
+}
+
+function updateTarget() {
+  available = calculator.options(item.value, target);
+  fill(enchantment, Object.keys(available).map(id => [id, name(id)]));
+  enchantment.disabled = !enchantment.options.length;
+  if (enchantment.disabled) fill(enchantment, [['', 'No more compatible options']]);
+  updateRanks();
+  el('selected').replaceChildren(...target.map(([id, l], i) => {
+    const li = document.createElement('li');
+    const label = `${name(id)} ${rank(l)}`;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'remove';
+    button.textContent = 'Remove';
+    button.setAttribute('aria-label', `Remove ${label}`);
+    button.addEventListener('click', () => {
+      target = target.filter((_, j) => j !== i);
+      cancelWork();
+      updateTarget();
+      resetResult();
+      const next = el('selected').querySelectorAll('button')[i] ?? enchantment;
+      next.focus();
+    });
+    li.append(label, button);
+    return li;
+  }));
+  el('no-selection').hidden = target.length > 0;
+  el('enchantment-count').textContent = `${target.length} selected`;
+  el('item-icon').src = new URL(`../assets/items/${item.value}.png`, import.meta.url);
+  el('item-icon').hidden = false;
+}
+
+function query() {
+  return {item: item.value, target, mode: new FormData(form).get('mode')};
+}
+
+function updateMode() {
+  el('mode-hint').textContent = modes[query().mode].hint;
+}
+
+async function setup(params) {
+  const requestId = ++loadId;
+  cancelWork();
+  calculator = undefined;
+  resetResult();
+  for (const field of [item, enchantment, level, el('add')]) field.disabled = true;
+  message('Loading Minecraft data…');
+  try {
+    const loaded = await loadData(version.value);
+    if (requestId !== loadId) return;
+    data = loaded;
+    calculator = createCalculator(data);
+    fill(location, [[data.metadata.table, versions[version.value].label]]);
+    fill(item, Object.keys(data.items).map(id => [id, name(id)]));
+    item.value = 'diamond_sword' in data.items ? 'diamond_sword' : item.options[0].value;
+    item.disabled = false;
+    target = [];
+    let invalid = params && (params.get('v') && params.get('v') !== version.value ||
+      params.get('table') && params.get('table') !== location.value);
+    if (params && !invalid) {
+      const savedItem = params.get('item');
+      const mode = params.get('mode');
+      if (savedItem && Object.hasOwn(data.items, savedItem)) item.value = savedItem;
+      else if (savedItem) invalid = true;
+      if (mode && Object.hasOwn(modes, mode)) form.elements.mode.value = mode;
+      else if (mode) invalid = true;
+      for (const entry of params.getAll('e')) {
+        const [id, rank, extra] = entry.split(':');
+        const choices = calculator.options(item.value, target);
+        if (extra === undefined && Object.hasOwn(choices, id) && choices[id].includes(Number(rank))) target.push([id, Number(rank)]);
+        else invalid = true;
+      }
+    }
+    updateTarget();
+    updateMode();
+    setBusy(false);
+    message(invalid ? 'This link contains unavailable settings. Review the restored configuration.' : '', invalid);
+  } catch (error) {
+    if (requestId === loadId) message(error.message, true);
+  }
+}
+
+version.addEventListener('change', () => setup());
+item.addEventListener('change', () => {
+  cancelWork();
+  target = [];
+  updateTarget();
+  resetResult();
+});
+enchantment.addEventListener('change', updateRanks);
+el('add').addEventListener('click', () => {
+  cancelWork();
+  target = [...target, [enchantment.value, Number(level.value)]];
+  updateTarget();
+  resetResult();
+  (enchantment.disabled ? el('calculate') : enchantment).focus();
+});
+form.addEventListener('change', event => {
+  if (event.target.name !== 'mode') return;
+  cancelWork();
+  updateMode();
+  resetResult();
+});
+el('cancel').addEventListener('click', () => {
+  cancelWork();
+  resetResult();
+  message('Calculation cancelled.');
+  el('calculate').focus();
+});
+el('share').addEventListener('click', async () => {
+  const {item, target, mode} = query();
+  const url = new URL(window.location.href);
+  url.hash = '';
+  url.search = new URLSearchParams({v: version.value, table: location.value, item, mode});
+  for (const [id, l] of target) url.searchParams.append('e', `${id}:${l}`);
+  try {
+    await navigator.clipboard.writeText(url.href);
+    message('Link copied.');
+  } catch {
+    window.history.replaceState(null, '', url.href);
+    message('Share link is ready in the address bar.');
+  }
+});
+form.addEventListener('submit', event => {
+  event.preventDefault();
+  if (el('calculate').disabled) return;
+  const current = query();
+  resetResult();
+  setBusy(true);
+  message('Calculating odds…');
+  function failed(error) {
+    worker?.terminate();
+    worker = undefined;
+    setBusy(false);
+    message(error, true);
+  }
+  try {
+    worker ??= new Worker(new URL('./workers/calculation-worker.js', import.meta.url), {type: 'module'});
+    worker.onerror = () => failed('Could not start the calculation worker. Reload and try again.');
+    worker.onmessage = ({data: {result, error}}) => {
+      if (error) return failed(error);
+      renderResult(result, current, data.metadata);
+      setBusy(false);
+      message(result.chest ? 'Calculation complete.' : 'This combination cannot be found in this loot table in the selected mode.');
+    };
+    worker.postMessage({version: version.value, query: current});
+  } catch (error) {
+    failed(error.message);
+  }
+});
+
+const params = new URLSearchParams(window.location.search);
+fill(version, Object.keys(versions).map(id => [id, id]));
+if (Object.hasOwn(versions, params.get('v'))) version.value = params.get('v');
+updateMode();
+setup(params);

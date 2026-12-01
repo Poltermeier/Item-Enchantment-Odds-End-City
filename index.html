@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Calculate the odds of finding your enchanted Minecraft item in an End City chest or End Ship.">
+  <meta name="theme-color" content="#111019">
+  <title>End City Loot Odds</title>
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./src/app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-content">
+      <a class="brand" href="./"><span class="brand-mark" aria-hidden="true">◆</span> End City Loot Odds</a>
+      <a class="quiet-link" href="#about">About</a>
+    </div>
+  </header>
+  <main class="shell">
+    <div class="hero">
+      <p class="edition">MINECRAFT JAVA EDITION</p>
+      <h1>How rare was <em>your loot?</em></h1>
+      <p>Find the odds of rolling your exact enchantments in an End City chest or aboard an End Ship.</p>
+    </div>
+    <div class="workspace">
+      <section class="panel setup" aria-labelledby="setup-title">
+        <h2 id="setup-title">Your find</h2>
+        <form id="query">
+          <div class="field-pair">
+            <label for="version">Version<select id="version"></select></label>
+            <label for="location">Loot table<select id="location"></select></label>
+          </div>
+          <label for="item">Item</label>
+          <div class="item-picker"><img id="item-icon" alt="" width="24" height="24" hidden><select id="item"></select></div>
+          <div class="enchantment-heading">
+            <h3>Enchantments</h3>
+            <span id="enchantment-count"></span>
+          </div>
+          <ul id="selected"></ul>
+          <p id="no-selection" class="hint">Add the enchantments on your item, including their levels.</p>
+          <div class="add-row">
+            <label class="sr-only" for="enchantment">Enchantment</label>
+            <select id="enchantment"></select>
+            <label class="sr-only" for="rank">Level</label>
+            <select id="rank"></select>
+            <button type="button" class="secondary" id="add">Add</button>
+          </div>
+          <fieldset aria-describedby="mode-hint">
+            <legend>Match mode</legend>
+            <div class="segments">
+              <label><input type="radio" name="mode" value="exact" checked><span>Exact Match</span></label>
+              <label><input type="radio" name="mode" value="at-least"><span>At Least</span></label>
+            </div>
+            <p id="mode-hint" class="hint"></p>
+          </fieldset>
+          <div class="actions">
+            <button id="calculate" type="submit" class="primary" disabled>Calculate odds</button>
+            <button id="cancel" type="button" class="secondary" hidden>Cancel</button>
+            <button id="share" type="button" class="secondary" disabled>Copy link</button>
+          </div>
+          <p class="status" id="status" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <section class="panel results" aria-labelledby="results-title" id="results-panel">
+        <h2 id="results-title">Find odds</h2>
+        <div id="empty" class="empty">
+          <span aria-hidden="true" class="empty-mark">◇</span>
+          <p>Choose an item and calculate to see its odds.</p>
+        </div>
+        <div id="result-content" hidden>
+          <p id="result-query" class="hint"></p>
+          <div class="result-grid" id="results"></div>
+          <p class="hint">“1 in X” also gives the average number of independent attempts until the first hit. A find is never guaranteed within that many attempts.</p>
+          <details id="analysis"><summary>Calculation breakdown</summary><div id="breakdown"></div></details>
+        </div>
+      </section>
+    </div>
+    <section class="about" id="about">
+      <h2>About the calculator</h2>
+      <p>End City loot rolls a weighted item pool and then generates enchantments for eligible gear. This calculator sums the probabilities of the possible selection orders. It models the level modifier with a continuous distribution and treats draws and chests as independent. End Ships have two treasure chests.</p>
+      <p>This is an unofficial Minecraft community project. <a href="https://github.com/Poltermeier/Item-Enchantment-Odds-End-City">Source and documentation</a></p>
+    </section>
+  </main>
+</body>
+</html>
