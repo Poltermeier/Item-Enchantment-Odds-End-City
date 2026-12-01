@@ -107,3 +107,33 @@ test('shares and renders a nonzero rare result in scientific notation', async ({
   await expect(page.locator('.primary-metric strong').first()).toHaveText('9.7509e-8%');
   await expect(page.locator('.primary-metric small').first()).toHaveText('1 in 1.0255e+9');
 });
+
+test('offers equivalent version ranges and keeps legacy version links working', async ({context, page}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const picker = page.getByLabel('Version range');
+  await open(page, './?v=1.12.2&item=diamond_boots&mode=at-least&e=frost_walker:2');
+  await expect(picker.locator('option')).toHaveText(['1.14.3–1.21.8', '1.11.1–1.13.2']);
+  await expect(picker).toHaveValue('1.11.1-1.13.2');
+  await expect(page.getByRole('button', {name: 'Remove Frost Walker II'})).toBeVisible();
+  await page.getByRole('button', {name: 'Calculate odds'}).click();
+  await expect(page.getByRole('status')).toHaveText('Calculation complete.');
+  await page.getByText('Calculation breakdown').click();
+  await expect(page.getByText(/Java 1\.11\.1–1\.13\.2 \(reference data 1\.21\.8\)/)).toBeVisible();
+
+  await page.getByRole('button', {name: 'Copy link'}).click();
+  await expect(page.getByRole('status')).toHaveText('Link copied.');
+  const url = await page.evaluate(() => navigator.clipboard.readText());
+  expect(new URL(url).searchParams.get('v')).toBe('1.11.1-1.13.2');
+  await open(page, url);
+  await expect(picker).toHaveValue('1.11.1-1.13.2');
+
+  await picker.selectOption('1.14.3-1.21.8');
+  await expect(page.getByRole('button', {name: 'Remove Frost Walker II'})).toBeVisible();
+
+  await open(page, './?v=1.21.8');
+  await expect(picker).toHaveValue('1.14.3-1.21.8');
+  await open(page, './?v=1.14.2');
+  await expect(page.getByRole('status')).toContainText('unavailable settings');
+  await open(page, './?v=1.21.9');
+  await expect(page.getByRole('status')).toContainText('unavailable settings');
+});

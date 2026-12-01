@@ -1,6 +1,6 @@
 # End City Loot Odds
 
-End City Loot Odds is a client-side calculator for enchanted equipment found in Minecraft Java Edition 1.21.8. It covers the 14 enchanted items in the vanilla End City treasure loot table. Enter an item and its enchantments to see the chance per loot draw, per chest, and per End Ship.
+End City Loot Odds is a client-side calculator for enchanted equipment found in Minecraft Java Edition **1.11.1–1.13.2** and **1.14.3–1.21.8**. It covers the 14 enchanted items in the vanilla End City treasure loot table. Enter an item and its enchantments to see the chance per loot draw, per chest, and per End Ship.
 
 - **Exact Match** requires exactly the selected enchantments and levels.
 - **At Least** allows extra enchantments and still requires the selected levels to match exactly.
@@ -10,6 +10,8 @@ End City Loot Odds is a client-side calculator for enchanted equipment found in 
 The application runs entirely in the browser with bundled data and a cancellable Web Worker. It uses no API key or backend. This is an unofficial Minecraft community project.
 
 ![Calculator showing the odds and level breakdown for a diamond sword](docs/calculator.png)
+
+[Open the live calculator on GitHub Pages](https://poltermeier.github.io/Item-Enchantment-Odds-End-City/)
 
 ## Run locally
 
@@ -45,6 +47,7 @@ The calculator sums the probabilities of eligible enchantment paths analytically
 
 Additional versions can be added with their own data, validated loot rules, and a version entry in the app. Future extensions include other vanilla loot tables and German localization. Tables with new providers, nested entries, or conditions need support and fixtures before import into the calculator.
 
+- [All supported releases and version boundaries](docs/VERSION_COVERAGE.md)
 - [Algorithm and model assumptions](docs/ALGORITHM.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Data provenance](docs/DATA_SOURCES.md)

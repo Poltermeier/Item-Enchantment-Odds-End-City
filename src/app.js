@@ -1,4 +1,4 @@
-import {loadData, versions} from './data.js';
+import {loadData, lootTableLabel, versionRangeFor, versionRanges} from './data.js';
 import {createCalculator} from './engine/probability-engine.js';
 import {name, rank, modes} from './ui/format.js';
 import {renderResult} from './ui/results.js';
@@ -15,7 +15,6 @@ let calculator;
 let data;
 let target = [];
 let available = {};
-let loadId = 0;
 
 function fill(select, options) {
   select.replaceChildren(...options.map(([value, label]) => new Option(label, value)));
@@ -93,23 +92,19 @@ function updateMode() {
 }
 
 async function setup(params) {
-  const requestId = ++loadId;
-  cancelWork();
-  calculator = undefined;
   resetResult();
-  for (const field of [item, enchantment, level, el('add')]) field.disabled = true;
+  for (const field of [version, item, enchantment, level, el('add')]) field.disabled = true;
   message('Loading Minecraft data…');
   try {
     const loaded = await loadData(version.value);
-    if (requestId !== loadId) return;
     data = loaded;
     calculator = createCalculator(data);
-    fill(location, [[data.metadata.table, versions[version.value].label]]);
+    fill(location, [[data.metadata.table, lootTableLabel]]);
     fill(item, Object.keys(data.items).map(id => [id, name(id)]));
     item.value = 'diamond_sword' in data.items ? 'diamond_sword' : item.options[0].value;
     item.disabled = false;
     target = [];
-    let invalid = params && (params.get('v') && params.get('v') !== version.value ||
+    let invalid = params && (params.get('v') && versionRangeFor(params.get('v'))?.id !== version.value ||
       params.get('table') && params.get('table') !== location.value);
     if (params && !invalid) {
       const savedItem = params.get('item');
@@ -130,11 +125,16 @@ async function setup(params) {
     setBusy(false);
     message(invalid ? 'This link contains unavailable settings. Review the restored configuration.' : '', invalid);
   } catch (error) {
-    if (requestId === loadId) message(error.message, true);
+    message(error.message, true);
+  } finally {
+    version.disabled = false;
   }
 }
 
-version.addEventListener('change', () => setup());
+version.addEventListener('change', () => {
+  cancelWork();
+  resetResult();
+});
 item.addEventListener('change', () => {
   cancelWork();
   target = [];
@@ -193,7 +193,7 @@ form.addEventListener('submit', event => {
     worker.onerror = () => failed('Could not start the calculation worker. Reload and try again.');
     worker.onmessage = ({data: {result, error}}) => {
       if (error) return failed(error);
-      renderResult(result, current, data.metadata);
+      renderResult(result, current, versionRangeFor(version.value), data.metadata);
       setBusy(false);
       message(result.chest ? 'Calculation complete.' : 'This combination cannot be found in this loot table in the selected mode.');
     };
@@ -204,7 +204,7 @@ form.addEventListener('submit', event => {
 });
 
 const params = new URLSearchParams(window.location.search);
-fill(version, Object.keys(versions).map(id => [id, id]));
-if (Object.hasOwn(versions, params.get('v'))) version.value = params.get('v');
+fill(version, versionRanges.map(({id, label}) => [id, label]));
+version.value = (versionRangeFor(params.get('v')) ?? versionRanges[0]).id;
 updateMode();
 setup(params);

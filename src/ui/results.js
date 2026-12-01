@@ -34,7 +34,7 @@ function section(label, content) {
   return detail;
 }
 
-export function renderResult(result, query, metadata) {
+export function renderResult(result, query, range, metadata) {
   const grid = document.querySelector('#results');
   const metrics = [
     ['Per treasure chest', result.chest, true],
@@ -52,7 +52,7 @@ export function renderResult(result, query, metadata) {
   const description = query.target.map(([id, level]) => `${name(id)} ${rank(level)}`).join(', ') || 'No enchantments selected';
   document.querySelector('#result-query').textContent = `${name(query.item)} · ${modes[query.mode].label} · ${description}`;
   const detail = document.querySelector('#breakdown');
-  detail.replaceChildren(node('p', `${figure(result.states)} memoized states · ${figure(result.ms)} ms · Java ${metadata.version}`, 'hint breakdown-title'));
+  detail.replaceChildren(node('p', `${figure(result.states)} memoized states · ${figure(result.ms)} ms · Java ${range.label} (reference data ${metadata.version})`, 'hint breakdown-title'));
   for (const [i, profile] of result.analysis.entries()) {
     if (result.analysis.length > 1) detail.append(node('h3', `Loot entry ${i + 1}`));
     const chart = node('div', undefined, 'chart');
