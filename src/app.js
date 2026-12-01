@@ -80,13 +80,22 @@ function updateTarget() {
   el('no-selection').hidden = target.length > 0;
   el('enchantment-count').textContent = `${target.length} selected`;
   const icon = el('item-icon');
-  const filename = `${item.value}.png`;
+  if (icon.dataset.item === item.value) return;
+  icon.dataset.item = item.value;
+  const path = `assets/minecraft/textures/item/${item.value}.png`;
+  const sources = [
+    `https://cdn.jsdelivr.net/gh/InventivetalentDev/minecraft-assets@26.3/${path}`,
+    `https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.3/${path}`,
+    `https://assets.mcasset.cloud/26.3/${path}`,
+  ];
+  let source = 0;
+  icon.hidden = true;
+  icon.onload = () => { icon.hidden = false; };
   icon.onerror = () => {
-    icon.onerror = null;
-    icon.src = new URL(`../assets/items/${filename}`, import.meta.url);
+    source++;
+    if (source < sources.length) icon.src = sources[source];
   };
-  icon.src = `https://assets.mcasset.cloud/26.3/assets/minecraft/textures/item/${filename}`;
-  icon.hidden = false;
+  icon.src = sources[source];
 }
 
 function query() {

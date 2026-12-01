@@ -1,8 +1,9 @@
 import {expect, test} from '@playwright/test';
 
+const textureRequests = /^https:\/\/(cdn\.jsdelivr\.net|raw\.githubusercontent\.com|assets\.mcasset\.cloud)\//;
+
 test.beforeEach(async ({page}) => {
-  // Verify the calculator and local icon fallback with the texture host unavailable.
-  await page.route('https://assets.mcasset.cloud/**', route => route.abort());
+  await page.route(textureRequests, route => route.abort());
 });
 
 async function open(page, url = './') {
@@ -24,8 +25,8 @@ test('loads all item choices, filters conflicting enchants and recalculates both
   });
   await open(page);
   await expect(page.locator('#item option')).toHaveCount(15);
-  await expect(page.locator('#item-icon')).toHaveAttribute('src', /assets\/items\/diamond_sword\.png$/);
-  await expect(page.locator('#item-icon')).toHaveJSProperty('naturalWidth', 18);
+  await expect(page.locator('#item-icon')).toHaveAttribute('src', /assets\.mcasset\.cloud.*diamond_sword\.png$/);
+  await expect(page.locator('#item-icon')).toBeHidden();
   await add(page, 'sharpness', 4);
   await expect(page.locator('#enchantment option[value=smite]')).toHaveCount(0);
   await expect(page.locator('#enchantment option[value=sharpness]')).toHaveCount(0);
@@ -166,4 +167,19 @@ test('uses version-specific items and probabilities through the worker', async (
   await picker.selectOption('1.14.3-1.21.8');
   await expect(page.locator('#item option[value=copper_horse_armor]')).toHaveCount(0);
   await expect(page.getByLabel('Item', {exact: true})).toHaveValue('diamond_sword');
+});
+
+test('uses a second texture source for the selected item when the first is unavailable', async ({page}) => {
+  const alternate = 'https://raw.githubusercontent.com/InventivetalentDev/minecraft-assets/26.3/assets/minecraft/textures/item/diamond_spear.png';
+  await page.route(alternate, route => route.fulfill({
+    contentType: 'image/png',
+    body: Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jR1sAAAAASUVORK5CYII=', 'base64'),
+  }));
+  await open(page, './?item=diamond_spear');
+  const icon = page.locator('#item-icon');
+  await expect(icon).toHaveAttribute('src', alternate);
+  await expect(icon).toBeVisible();
+  await page.getByLabel('Item', {exact: true}).selectOption('diamond_pickaxe');
+  await expect(icon).toHaveAttribute('src', /assets\.mcasset\.cloud.*diamond_pickaxe\.png$/);
+  await expect(icon).toBeHidden();
 });
