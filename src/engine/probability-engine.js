@@ -10,7 +10,8 @@ export function createCalculator(data) {
   function profiles(item) {
     if (profilesCache.has(item)) return profilesCache.get(item);
     if (!Object.hasOwn(data.items, item)) throw new Error('Choose an item from this loot table.');
-    const result = pools.flatMap(pool => pool.entries.filter(entry => entry.id === item && entry.enchant).map(entry => {
+    const result = pools.flatMap(pool => pool.entries.filter(entry => entry.id === item).map(entry => {
+      if (!entry.enchant) return {pool, entry, distributions: [], byLevel: new Map()};
       const options = data.tags.enchantment[entry.enchant.tag];
       if (!options) throw new Error('Unknown enchantment tag.');
       const distributions = entry.enchant.levels.map(original => ({
@@ -60,6 +61,14 @@ export function createCalculator(data) {
     const analysis = [];
     const conflict = target.some(([a], i) => target.slice(i + 1).some(([b]) => !compatible(data.enchantments, a, b)));
     for (const {pool, entry, distributions, byLevel} of profiles(item)) {
+      const base = entry.weight / pool.total;
+      const result = results.get(pool) ?? {base: 0, p: 0, rolls: pool.rolls};
+      result.base += base;
+      results.set(pool, result);
+      if (!entry.enchant) {
+        if (!required.size) result.p += base;
+        continue;
+      }
       const branches = new Map([...byLevel].map(([level, candidates]) => [level, conflict ? {p: 0, paths: 0} :
         selectionOdds(data.enchantments, candidates, required, mode, level, budget)]));
       const originalLevels = distributions.map(({original, probabilities}) => ({
@@ -72,11 +81,7 @@ export function createCalculator(data) {
       for (const detail of originalLevels) {
         for (const [level, p] of detail.modified) modified.set(level, (modified.get(level) ?? 0) + p / distributions.length);
       }
-      const base = entry.weight / pool.total;
-      const result = results.get(pool) ?? {base: 0, p: 0, rolls: pool.rolls};
-      result.base += base;
       result.p += base * conditional;
-      results.set(pool, result);
       analysis.push({
         originalLevels,
         modified: [...modified].sort(([a], [b]) => a - b),

@@ -147,3 +147,23 @@ test('matches seeded independent Monte Carlo on the supported loot table', () =>
   assert.equal(wilson(10, 10).interval[1], 1);
   assert.deepEqual(wilson(0, 0).interval, [0, 1]);
 });
+
+test('uses the modern pool weights, plain copper armor and spear enchantments', () => {
+  for (const [version, weight] of [['1.21.9', 86], ['26.3', 89]]) {
+    const calculator = createCalculator(localData(version));
+    const copper = {item: 'copper_horse_armor', target: [], mode: 'exact'};
+    const result = calculator.calculate(copper);
+    assert.equal(result.pools[0].base, 1 / weight);
+    assert.equal(result.pools[0].conditional, 1);
+    assert.deepEqual(result.analysis, []);
+    const expectedChest = [2, 3, 4, 5, 6].reduce((sum, n) => sum + 1 - (1 - 1 / weight) ** n, 0) / 5;
+    assert(Math.abs(result.chest - expectedChest) < 1e-14);
+    assert(Math.abs(result.ship - (1 - (1 - expectedChest) ** 2)) < 1e-14);
+    assert.equal(calculator.calculate({...copper, target: [['mending', 1]]}).chest, 0);
+    const sword = calculator.calculate({item: 'diamond_sword', target: [['sharpness', 4]], mode: 'at-least'});
+    assert.equal(sword.pools[0].base, 3 / weight);
+  }
+  const latest = createCalculator(localData('26.3'));
+  assert(latest.options('diamond_spear').lunge.includes(3));
+  assert(latest.calculate({item: 'diamond_spear', target: [['lunge', 3]], mode: 'at-least'}).chest > 0);
+});

@@ -18,7 +18,7 @@ test('loads all item choices, filters conflicting enchants and recalculates both
     if (!response.ok()) failed.push(response.url());
   });
   await open(page);
-  await expect(page.locator('#item option')).toHaveCount(14);
+  await expect(page.locator('#item option')).toHaveCount(16);
   await expect(page.locator('#item-icon')).toHaveJSProperty('complete', true);
   await add(page, 'sharpness', 4);
   await expect(page.locator('#enchantment option[value=smite]')).toHaveCount(0);
@@ -95,7 +95,7 @@ test('shares and renders a nonzero rare result in scientific notation', async ({
     'bane_of_arthropods:5', 'fire_aspect:2', 'knockback:2', 'looting:3',
     'mending:1', 'sweeping_edge:3', 'unbreaking:3', 'vanishing_curse:1',
   ];
-  const payload = new URLSearchParams(rare.map(e => ['e', e]));
+  const payload = new URLSearchParams([['v', '1.21.8'], ...rare.map(e => ['e', e])]);
   await open(page, './?' + payload);
   await page.getByRole('button', {name: 'Copy link'}).click();
   await expect(page.getByRole('status')).toHaveText('Link copied.');
@@ -112,7 +112,7 @@ test('offers equivalent version ranges and keeps legacy version links working', 
   await context.grantPermissions(['clipboard-read', 'clipboard-write']);
   const picker = page.getByLabel('Version range');
   await open(page, './?v=1.12.2&item=diamond_boots&mode=at-least&e=frost_walker:2');
-  await expect(picker.locator('option')).toHaveText(['1.14.3–1.21.8', '1.11.1–1.13.2']);
+  await expect(picker.locator('option')).toHaveText(['1.21.11–26.3', '1.21.9–1.21.10', '1.14.3–1.21.8', '1.11.1–1.13.2']);
   await expect(picker).toHaveValue('1.11.1-1.13.2');
   await expect(page.getByRole('button', {name: 'Remove Frost Walker II'})).toBeVisible();
   await page.getByRole('button', {name: 'Calculate odds'}).click();
@@ -135,5 +135,26 @@ test('offers equivalent version ranges and keeps legacy version links working', 
   await open(page, './?v=1.14.2');
   await expect(page.getByRole('status')).toContainText('unavailable settings');
   await open(page, './?v=1.21.9');
-  await expect(page.getByRole('status')).toContainText('unavailable settings');
+  await expect(picker).toHaveValue('1.21.9-1.21.10');
+});
+
+test('uses version-specific items and probabilities through the worker', async ({page}) => {
+  await open(page, './?v=26.3&item=copper_horse_armor');
+  const picker = page.getByLabel('Version range');
+  await expect(page.getByLabel('Item', {exact: true})).toHaveValue('copper_horse_armor');
+  await expect(page.getByLabel('Enchantment', {exact: true})).toBeDisabled();
+  await page.getByRole('button', {name: 'Calculate odds'}).click();
+  await expect(page.getByRole('status')).toHaveText('Calculation complete.');
+  await expect(page.locator('.metric').filter({hasText: 'Base item per draw'})).toContainText('1.1236%');
+
+  await picker.selectOption('1.21.9-1.21.10');
+  await expect(page.locator('#item option[value=diamond_spear]')).toHaveCount(0);
+  await expect(page.getByLabel('Item', {exact: true})).toHaveValue('copper_horse_armor');
+  await page.getByRole('button', {name: 'Calculate odds'}).click();
+  await expect(page.getByRole('status')).toHaveText('Calculation complete.');
+  await expect(page.locator('.metric').filter({hasText: 'Base item per draw'})).toContainText('1.16279%');
+
+  await picker.selectOption('1.14.3-1.21.8');
+  await expect(page.locator('#item option[value=copper_horse_armor]')).toHaveCount(0);
+  await expect(page.getByLabel('Item', {exact: true})).toHaveValue('diamond_sword');
 });

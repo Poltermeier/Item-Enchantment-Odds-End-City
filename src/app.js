@@ -56,7 +56,8 @@ function updateTarget() {
   available = calculator.options(item.value, target);
   fill(enchantment, Object.keys(available).map(id => [id, name(id)]));
   enchantment.disabled = !enchantment.options.length;
-  if (enchantment.disabled) fill(enchantment, [['', 'No more compatible options']]);
+  const plain = data.items[item.value].enchantability === 0;
+  if (enchantment.disabled) fill(enchantment, [['', plain ? 'Found without enchantments' : 'No more compatible options']]);
   updateRanks();
   el('selected').replaceChildren(...target.map(([id, l], i) => {
     const li = document.createElement('li');
@@ -78,6 +79,8 @@ function updateTarget() {
     return li;
   }));
   el('no-selection').hidden = target.length > 0;
+  el('no-selection').textContent = plain ? 'This item appears without enchantments in End City loot.' :
+    'Add the enchantments on your item, including their levels.';
   el('enchantment-count').textContent = `${target.length} selected`;
   el('item-icon').src = new URL(`../assets/items/${item.value}.png`, import.meta.url);
   el('item-icon').hidden = false;
@@ -92,8 +95,10 @@ function updateMode() {
 }
 
 async function setup(params) {
+  calculator = undefined;
   resetResult();
   for (const field of [version, item, enchantment, level, el('add')]) field.disabled = true;
+  for (const button of el('selected').querySelectorAll('button')) button.disabled = true;
   message('Loading Minecraft data…');
   try {
     const loaded = await loadData(version.value);
@@ -133,7 +138,10 @@ async function setup(params) {
 
 version.addEventListener('change', () => {
   cancelWork();
-  resetResult();
+  const previous = query();
+  const params = new URLSearchParams({item: previous.item, mode: previous.mode});
+  for (const [id, rank] of previous.target) params.append('e', `${id}:${rank}`);
+  setup(params);
 });
 item.addEventListener('change', () => {
   cancelWork();

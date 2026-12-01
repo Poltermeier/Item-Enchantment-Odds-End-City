@@ -1,0 +1,16 @@
+{
+  "version": "1.21.9",
+  "table": "chests/end_city_treasure",
+  "shipChests": 2,
+  "server": {
+    "sha1": "11e54c2081420a4d49db3007e66c80a22579ff2a",
+    "size": 58638725,
+    "url": "https://piston-data.mojang.com/v1/objects/11e54c2081420a4d49db3007e66c80a22579ff2a/server.jar"
+  },
+  "mappings": {
+    "sha1": "587e016fe8a876cbc1cc98d73f9d0d79bfb32b2c",
+    "size": 8472780,
+    "url": "https://piston-data.mojang.com/v1/objects/587e016fe8a876cbc1cc98d73f9d0d79bfb32b2c/server.txt"
+  },
+  "itemComponents": "https://raw.githubusercontent.com/misode/mcmeta/e85a17c2e574c2103b0f28da9c02219a81b53297/item_components/data.json"
+}

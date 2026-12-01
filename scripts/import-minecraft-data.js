@@ -4,9 +4,16 @@ import {mkdtemp, mkdir, writeFile, rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
 import {gunzipSync} from 'node:zlib';
+import {entryFunctions} from '../src/engine/loot-engine.js';
 
-const version = '1.21.8';
-const reportCommit = 'eb65724be139c7a80f5074725537f76c27633d44';
+const reports = {
+  '1.21.8': 'eb65724be139c7a80f5074725537f76c27633d44',
+  '1.21.9': 'e85a17c2e574c2103b0f28da9c02219a81b53297',
+  '26.3': 'd96c75fec200c4580dd75e033a76341521165461',
+};
+const version = process.argv[2] ?? '1.21.8';
+if (!Object.hasOwn(reports, version)) throw new Error('No pinned data sources for ' + version);
+const reportCommit = reports[version];
 const manifestUrl = 'https://piston-meta.mojang.com/mc/game/version_manifest_v2.json';
 const reportUrl = `https://raw.githubusercontent.com/misode/mcmeta/${reportCommit}/item_components/data.json`;
 const table = 'chests/end_city_treasure';
@@ -44,12 +51,15 @@ try {
   const tags = {item: {}, enchantment: {}};
   function resolve(value, registry, stack = []) {
     if (Array.isArray(value)) return [...new Set(value.flatMap(item => resolve(item, registry, stack)))];
+    if (typeof value === 'object') {
+      if (value.required === false) throw new Error('Unsupported optional tag entry');
+      return resolve(value.id, registry, stack);
+    }
     if (!value.startsWith('#')) return [id(value)];
     const tag = id(value.slice(1));
     if (stack.includes(tag)) throw new Error('Circular tag: ' + tag);
     if (!Object.hasOwn(tags[registry], tag)) {
       const data = json(`tags/${registry}/${tag}`);
-      // Vanilla tags used here contain mandatory string entries.
       tags[registry][tag] = resolve(data.values, registry, [...stack, tag]).sort();
     }
     return tags[registry][tag];
@@ -59,7 +69,7 @@ try {
   const itemIds = new Set();
   for (const pool of loot.pools) {
     for (const item of pool.entries) {
-      for (const fn of item.functions ?? []) {
+      for (const fn of entryFunctions(item)) {
         if (fn.function !== 'minecraft:enchant_with_levels') continue;
         itemIds.add(id(item.name));
         resolve(fn.options, 'enchantment');
@@ -71,6 +81,10 @@ try {
   const items = Object.fromEntries([...itemIds].sort().map(item => [
     item, {enchantability: components[item]['minecraft:enchantable'].value}
   ]));
+
+  if (loot.pools.some(pool => pool.entries.some(entry => entry.name === 'minecraft:copper_horse_armor'))) {
+    items.copper_horse_armor = {enchantability: 0};
+  }
 
   const enchantments = {};
   for (const path of files.filter(path => /^data\/minecraft\/enchantment\/[^/]+\.json$/.test(path))) {
@@ -93,13 +107,13 @@ try {
 
   await mkdir(new URL('loot-tables/chests/', root), {recursive: true});
   await Promise.all([
-    save('items', items), save('enchantments', sorted(enchantments)),
+    save('items', sorted(items)), save('enchantments', sorted(enchantments)),
     save('tags', {item: sorted(tags.item), enchantment: sorted(tags.enchantment)}),
     save('loot-tables/' + table, loot),
     save('metadata', {version, table, shipChests, server: release.downloads.server,
       mappings: release.downloads.server_mappings, itemComponents: reportUrl}),
   ]);
-  console.log(`Imported ${itemIds.size} items, ${Object.keys(enchantments).length} enchantments and ${shipChests} ship chests.`);
+  console.log(`Imported ${Object.keys(items).length} items, ${Object.keys(enchantments).length} enchantments and ${shipChests} ship chests.`);
 } finally {
   await rm(temp, {recursive: true, force: true});
 }

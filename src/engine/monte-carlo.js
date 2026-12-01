@@ -1,3 +1,5 @@
+import {entryFunctions} from './loot-engine.js';
+
 // Validation sampler. It uses neither the analytical level distribution nor the DP.
 function randomSource(seed) {
   let state = seed >>> 0;
@@ -79,10 +81,9 @@ export function simulate(data, query, {trials = 100000, seed = 12108} = {}) {
         for (let i = 0; i < rolls; i++) {
           const entry = pick(pool.entries, e => e.weight ?? 1);
           if (!entry.name || id(entry.name) !== item) continue;
-          const fn = entry.functions?.find(f => f.function === 'minecraft:enchant_with_levels');
-          if (!fn) continue;
+          const fn = entryFunctions(entry).find(f => f.function === 'minecraft:enchant_with_levels');
           if (!chest) itemDraws++;
-          const chosen = drawEnchantments(fn);
+          const chosen = fn ? drawEnchantments(fn) : [];
           const hit = (mode !== 'exact' || chosen.length === target.length) &&
             target.every(([id, rank]) => chosen.some(e => e.id === id && e.rank === rank));
           if (!chest && hit) enchantedHits++;

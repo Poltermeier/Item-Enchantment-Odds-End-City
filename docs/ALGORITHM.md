@@ -2,7 +2,7 @@
 
 ## Loot draws
 
-For a pool with positive entry weights $w_i$, the chance of picking entry $i$ is $w_i / W$, where $W = \sum_i w_i$. A missing weight defaults to one. The 1.21.8 End City treasure table has a pool of total weight 85 with two to six rolls, each roll count equally likely. The 14 eligible equipment entries weigh three each. The independent single-roll trim pool has total weight 15 and contains no relevant equipment. The compiler models the verified flat item and empty entries with constant or inclusive integer uniform providers. It rejects unsupported conditions, qualities, bonus rolls, and nested entries.
+For a pool with positive entry weights $w_i$, the chance of picking entry $i$ is $w_i / W$, where $W = \sum_i w_i$. A missing weight defaults to one. The 1.21.8 End City treasure table has a pool of total weight 85 with two to six rolls, each roll count equally likely. The 14 eligible enchanted equipment entries weigh three each. In 1.21.9 copper horse armor adds one weight point and has no enchantment roll. In 1.21.11 the enchanted diamond spear adds three more, bringing the pool to 89. The independent single-roll trim pool has total weight 15 and contains no relevant equipment. The compiler models the verified flat item and empty entries with constant or inclusive integer uniform providers. It rejects unsupported conditions, qualities, bonus rolls, and nested entries.
 
 For entries that produce the same enchanted base item in one pool, sum their normalized weights for the base-item chance $b$. Weight each entry's matching chance $e_i$ by that entry's normalized weight and sum to get the joint per-roll chance $p$. The conditional chance is $p/b$.
 

@@ -10,21 +10,29 @@ export function integers(provider) {
   return Array.from({length: provider.max - provider.min + 1}, (_, i) => provider.min + i);
 }
 
+// Java 26.3 encodes these single entry functions as typed modifiers.
+export function entryFunctions(entry) {
+  if (entry.modifier === undefined) return entry.functions ?? [];
+  if (entry.functions !== undefined || !entry.modifier?.type) throw new Error('Unsupported loot modifier.');
+  const {type, ...options} = entry.modifier;
+  return [{...options, function: type}];
+}
+
 export function compileTable(table) {
-  if (table.type !== 'minecraft:chest' || table.functions?.length || table.conditions?.length) {
+  if (table.type !== 'minecraft:chest' || table.functions?.length || table.conditions?.length || table.modifier || table.condition) {
     throw new Error('Unsupported loot table.');
   }
   return table.pools.map(pool => {
-    if (pool.conditions?.length || pool.functions?.length || (pool.bonus_rolls ?? 0) !== 0) {
+    if (pool.conditions?.length || pool.functions?.length || pool.condition || pool.modifier || (pool.bonus_rolls ?? 0) !== 0) {
       throw new Error('Unsupported loot pool.');
     }
     const entries = pool.entries.map(entry => {
-      if (![itemType, 'minecraft:empty'].includes(entry.type) || entry.conditions?.length || (entry.quality ?? 0) !== 0) {
+      if (![itemType, 'minecraft:empty'].includes(entry.type) || entry.conditions?.length || entry.condition || (entry.quality ?? 0) !== 0) {
         throw new Error('Unsupported loot entry.');
       }
-      const functions = entry.functions ?? [];
+      const functions = entryFunctions(entry);
       if (functions.length > 1 || functions.some(fn =>
-        ![enchantFunction, 'minecraft:set_count'].includes(fn.function) || fn.conditions?.length)) {
+        ![enchantFunction, 'minecraft:set_count'].includes(fn.function) || fn.conditions?.length || fn.condition)) {
         throw new Error('Unsupported loot function.');
       }
       const fn = functions.find(fn => fn.function === enchantFunction);

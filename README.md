@@ -1,6 +1,6 @@
 # End City Loot Odds
 
-End City Loot Odds is a client-side calculator for enchanted equipment found in Minecraft Java Edition **1.11.1–1.13.2** and **1.14.3–1.21.8**. It covers the 14 enchanted items in the vanilla End City treasure loot table. Enter an item and its enchantments to see the chance per loot draw, per chest, and per End Ship.
+End City Loot Odds calculates the chance of finding equipment in vanilla Minecraft Java Edition End Cities and End Ships. It supports four version ranges from **1.11.1** through **26.3**. Copper Horse Armor is available starting with **1.21.9**, and enchanted Diamond Spears starting with **1.21.11**.
 
 - **Exact Match** requires exactly the selected enchantments and levels.
 - **At Least** allows extra enchantments and still requires the selected levels to match exactly.
@@ -35,7 +35,7 @@ npm run test:ui
 npm run simulate -- diamond_sword at-least unbreaking:3 100000 12108
 ```
 
-The browser tests serve a fresh build under the repository subpath. On Linux, use `npx playwright install --with-deps chromium` to install browser dependencies where needed. Set `LOOT_CHROMIUM_PATH` to use an existing compatible Chromium. To regenerate the data, run `npm run import` with `unzip` installed and then `npm run validate`. Node 24 supports `NODE_USE_ENV_PROXY=1` on proxy-based networks.
+The browser tests serve a fresh build under the repository subpath. On Linux, use `npx playwright install --with-deps chromium` to install browser dependencies where needed. Set `LOOT_CHROMIUM_PATH` to use an existing compatible Chromium. To regenerate the data, run `npm run import -- 1.21.8`, `npm run import -- 1.21.9`, or `npm run import -- 26.3` with `unzip` installed and then `npm run validate`. Node 24 supports `NODE_USE_ENV_PROXY=1` on proxy-based networks.
 
 ## GitHub Pages
 

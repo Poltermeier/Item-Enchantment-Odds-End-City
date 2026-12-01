@@ -1,0 +1,50 @@
+{
+  "copper_horse_armor": {
+    "enchantability": 0
+  },
+  "diamond_boots": {
+    "enchantability": 10
+  },
+  "diamond_chestplate": {
+    "enchantability": 10
+  },
+  "diamond_helmet": {
+    "enchantability": 10
+  },
+  "diamond_leggings": {
+    "enchantability": 10
+  },
+  "diamond_pickaxe": {
+    "enchantability": 10
+  },
+  "diamond_shovel": {
+    "enchantability": 10
+  },
+  "diamond_spear": {
+    "enchantability": 10
+  },
+  "diamond_sword": {
+    "enchantability": 10
+  },
+  "iron_boots": {
+    "enchantability": 9
+  },
+  "iron_chestplate": {
+    "enchantability": 9
+  },
+  "iron_helmet": {
+    "enchantability": 9
+  },
+  "iron_leggings": {
+    "enchantability": 9
+  },
+  "iron_pickaxe": {
+    "enchantability": 14
+  },
+  "iron_shovel": {
+    "enchantability": 14
+  },
+  "iron_sword": {
+    "enchantability": 14
+  }
+}
