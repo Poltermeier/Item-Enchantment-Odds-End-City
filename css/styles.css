@@ -41,8 +41,8 @@ select:disabled { cursor: default; opacity: .64; }
 .field-pair { display: grid; grid-template-columns: .8fr 1.2fr; gap: .7rem; margin-bottom: 1rem; }
 .field-pair select, .item-picker { margin-top: .35rem; }
 .item-picker { position: relative; }
-.item-picker img { position: absolute; left: .65rem; top: .65rem; pointer-events: none; image-rendering: pixelated; }
-.item-picker select { padding-left: 2.55rem; }
+.item-picker img { position: absolute; left: .55rem; top: 50%; transform: translateY(-50%); pointer-events: none; image-rendering: pixelated; }
+.item-picker select { padding-left: 3rem; }
 .enchantment-heading { display: flex; justify-content: space-between; gap: .75rem; margin-top: 1.2rem; }
 .enchantment-heading h3 { margin-bottom: .4rem; }
 .enchantment-heading span, .hint { color: var(--muted); font-size: .875rem; }

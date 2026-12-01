@@ -1,5 +1,10 @@
 import {expect, test} from '@playwright/test';
 
+test.beforeEach(async ({page}) => {
+  // Verify the calculator and local icon fallback with the texture host unavailable.
+  await page.route('https://assets.mcasset.cloud/**', route => route.abort());
+});
+
 async function open(page, url = './') {
   await page.goto(url);
   await expect(page.getByRole('button', {name: 'Calculate odds'})).toBeEnabled();
@@ -19,7 +24,8 @@ test('loads all item choices, filters conflicting enchants and recalculates both
   });
   await open(page);
   await expect(page.locator('#item option')).toHaveCount(16);
-  await expect(page.locator('#item-icon')).toHaveJSProperty('complete', true);
+  await expect(page.locator('#item-icon')).toHaveAttribute('src', /assets\/items\/diamond_sword\.png$/);
+  await expect(page.locator('#item-icon')).toHaveJSProperty('naturalWidth', 18);
   await add(page, 'sharpness', 4);
   await expect(page.locator('#enchantment option[value=smite]')).toHaveCount(0);
   await expect(page.locator('#enchantment option[value=sharpness]')).toHaveCount(0);

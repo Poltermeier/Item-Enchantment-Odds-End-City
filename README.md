@@ -7,7 +7,7 @@ End City Loot Odds calculates the chance of finding equipment in vanilla Minecra
 - The item and level menus reflect the loot table, the enchantments already selected, and the levels at which their candidates can coexist. An exact match can still have zero probability if the algorithm must continue selecting enchantments.
 - Results show percentages, reciprocal odds, and a breakdown of the original and modified levels. Use **Copy link** to share a configuration.
 
-The application runs entirely in the browser with bundled data and a cancellable Web Worker. It uses no API key or backend. This is an unofficial Minecraft community project.
+The application runs entirely in the browser with bundled data and a cancellable Web Worker. It uses no API key or backend. An independent Minecraft community project, unaffiliated with Mojang or Microsoft. Item artwork © Mojang and Microsoft.
 
 ![Calculator showing the odds and level breakdown for a diamond sword](docs/calculator.png)
 

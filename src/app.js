@@ -82,8 +82,14 @@ function updateTarget() {
   el('no-selection').textContent = plain ? 'This item appears without enchantments in End City loot.' :
     'Add the enchantments on your item, including their levels.';
   el('enchantment-count').textContent = `${target.length} selected`;
-  el('item-icon').src = new URL(`../assets/items/${item.value}.png`, import.meta.url);
-  el('item-icon').hidden = false;
+  const icon = el('item-icon');
+  const filename = `${item.value}.png`;
+  icon.onerror = () => {
+    icon.onerror = null;
+    icon.src = new URL(`../assets/items/${filename}`, import.meta.url);
+  };
+  icon.src = `https://assets.mcasset.cloud/26.3/assets/minecraft/textures/item/${filename}`;
+  icon.hidden = false;
 }
 
 function query() {
