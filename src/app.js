@@ -56,8 +56,7 @@ function updateTarget() {
   available = calculator.options(item.value, target);
   fill(enchantment, Object.keys(available).map(id => [id, name(id)]));
   enchantment.disabled = !enchantment.options.length;
-  const plain = data.items[item.value].enchantability === 0;
-  if (enchantment.disabled) fill(enchantment, [['', plain ? 'Found without enchantments' : 'No more compatible options']]);
+  if (enchantment.disabled) fill(enchantment, [['', 'No more compatible options']]);
   updateRanks();
   el('selected').replaceChildren(...target.map(([id, l], i) => {
     const li = document.createElement('li');
@@ -79,8 +78,6 @@ function updateTarget() {
     return li;
   }));
   el('no-selection').hidden = target.length > 0;
-  el('no-selection').textContent = plain ? 'This item appears without enchantments in End City loot.' :
-    'Add the enchantments on your item, including their levels.';
   el('enchantment-count').textContent = `${target.length} selected`;
   const icon = el('item-icon');
   const filename = `${item.value}.png`;

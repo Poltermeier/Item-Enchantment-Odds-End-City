@@ -23,7 +23,7 @@ test('loads all item choices, filters conflicting enchants and recalculates both
     if (!response.ok()) failed.push(response.url());
   });
   await open(page);
-  await expect(page.locator('#item option')).toHaveCount(16);
+  await expect(page.locator('#item option')).toHaveCount(15);
   await expect(page.locator('#item-icon')).toHaveAttribute('src', /assets\/items\/diamond_sword\.png$/);
   await expect(page.locator('#item-icon')).toHaveJSProperty('naturalWidth', 18);
   await add(page, 'sharpness', 4);
@@ -147,18 +147,21 @@ test('offers equivalent version ranges and keeps legacy version links working', 
 test('uses version-specific items and probabilities through the worker', async ({page}) => {
   await open(page, './?v=26.3&item=copper_horse_armor');
   const picker = page.getByLabel('Version range');
-  await expect(page.getByLabel('Item', {exact: true})).toHaveValue('copper_horse_armor');
-  await expect(page.getByLabel('Enchantment', {exact: true})).toBeDisabled();
+  await expect(page.getByLabel('Item', {exact: true})).toHaveValue('diamond_sword');
+  await expect(page.getByRole('status')).toContainText('unavailable settings');
+  await expect(page.locator('#item option[value=copper_horse_armor]')).toHaveCount(0);
+  await page.getByText('At Least', {exact: true}).click();
   await page.getByRole('button', {name: 'Calculate odds'}).click();
   await expect(page.getByRole('status')).toHaveText('Calculation complete.');
-  await expect(page.locator('.metric').filter({hasText: 'Base item per draw'})).toContainText('1.1236%');
+  await expect(page.locator('.metric').filter({hasText: 'Base item per draw'})).toContainText('3.37079%');
 
   await picker.selectOption('1.21.9-1.21.10');
   await expect(page.locator('#item option[value=diamond_spear]')).toHaveCount(0);
-  await expect(page.getByLabel('Item', {exact: true})).toHaveValue('copper_horse_armor');
+  await expect(page.locator('#item option[value=copper_horse_armor]')).toHaveCount(0);
+  await expect(page.getByLabel('Item', {exact: true})).toHaveValue('diamond_sword');
   await page.getByRole('button', {name: 'Calculate odds'}).click();
   await expect(page.getByRole('status')).toHaveText('Calculation complete.');
-  await expect(page.locator('.metric').filter({hasText: 'Base item per draw'})).toContainText('1.16279%');
+  await expect(page.locator('.metric').filter({hasText: 'Base item per draw'})).toContainText('3.48837%');
 
   await picker.selectOption('1.14.3-1.21.8');
   await expect(page.locator('#item option[value=copper_horse_armor]')).toHaveCount(0);

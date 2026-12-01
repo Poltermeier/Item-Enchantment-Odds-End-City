@@ -82,10 +82,6 @@ try {
     item, {enchantability: components[item]['minecraft:enchantable'].value}
   ]));
 
-  if (loot.pools.some(pool => pool.entries.some(entry => entry.name === 'minecraft:copper_horse_armor'))) {
-    items.copper_horse_armor = {enchantability: 0};
-  }
-
   const enchantments = {};
   for (const path of files.filter(path => /^data\/minecraft\/enchantment\/[^/]+\.json$/.test(path))) {
     const name = path.split('/').at(-1).slice(0, -5);

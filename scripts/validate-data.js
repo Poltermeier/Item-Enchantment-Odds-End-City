@@ -18,11 +18,9 @@ for (const {version, poolWeight, enchanted, copper} of versions) {
   const entries = pools.flatMap(p => p.entries.filter(e => e.enchant));
   assert.equal(entries.length, enchanted);
   const itemIds = new Set(entries.map(e => e.id));
-  if (copper) {
-    const armor = pools[0].entries.find(e => e.id === 'copper_horse_armor');
-    assert(armor && armor.weight === 1 && !armor.enchant);
-    itemIds.add(armor.id);
-  }
+  const armor = pools[0].entries.find(e => e.id === 'copper_horse_armor');
+  assert.equal(Boolean(armor), copper);
+  if (armor) assert(armor.weight === 1 && !armor.enchant);
   assert.deepEqual([...itemIds].sort(), Object.keys(data.items).sort());
   for (const entry of entries) {
     assert.deepEqual(entry.enchant.levels, Array.from({length: 20}, (_, i) => i + 20));
@@ -43,9 +41,8 @@ for (const {version, poolWeight, enchanted, copper} of versions) {
   }
   const calculator = createCalculator(data);
   for (const [id, item] of Object.entries(data.items)) {
-    const plain = id === 'copper_horse_armor';
-    assert(Number.isSafeInteger(item.enchantability) && (plain ? item.enchantability === 0 : item.enchantability > 0));
-    assert.equal(Object.keys(calculator.options(id)).length > 0, !plain);
+    assert(Number.isSafeInteger(item.enchantability) && item.enchantability > 0);
+    assert(Object.keys(calculator.options(id)).length > 0);
   }
   console.log(`Validated Java ${version} End City data.`);
 }

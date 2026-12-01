@@ -1,6 +1,6 @@
 # End City Loot Odds
 
-End City Loot Odds calculates the chance of finding equipment in vanilla Minecraft Java Edition End Cities and End Ships. It supports four version ranges from **1.11.1** through **26.3**. Copper Horse Armor is available starting with **1.21.9**, and enchanted Diamond Spears starting with **1.21.11**.
+End City Loot Odds calculates the chance of finding equipment in vanilla Minecraft Java Edition End Cities and End Ships. It supports four version ranges from **1.11.1** through **26.3**. Copper Horse Armor contributes to the loot pool starting with **1.21.9**. The item picker lists enchanted equipment, including Diamond Spears starting with **1.21.11**.
 
 - **Exact Match** requires exactly the selected enchantments and levels.
 - **At Least** allows extra enchantments and still requires the selected levels to match exactly.
