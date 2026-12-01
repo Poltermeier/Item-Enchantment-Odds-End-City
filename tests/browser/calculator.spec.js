@@ -88,3 +88,22 @@ test('cancels a pending calculation and starts another', async ({page}) => {
   await page.getByRole('button', {name: 'Calculate odds'}).click();
   await expect(page.getByRole('status')).toHaveText('Calculation complete.');
 });
+
+test('shares and renders a nonzero rare result in scientific notation', async ({context, page}) => {
+  await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+  const rare = [
+    'bane_of_arthropods:5', 'fire_aspect:2', 'knockback:2', 'looting:3',
+    'mending:1', 'sweeping_edge:3', 'unbreaking:3', 'vanishing_curse:1',
+  ];
+  const payload = new URLSearchParams(rare.map(e => ['e', e]));
+  await open(page, './?' + payload);
+  await page.getByRole('button', {name: 'Copy link'}).click();
+  await expect(page.getByRole('status')).toHaveText('Link copied.');
+  const url = await page.evaluate(() => navigator.clipboard.readText());
+  expect(new URL(url).searchParams.getAll('e')).toEqual(rare);
+  await open(page, url);
+  await page.getByRole('button', {name: 'Calculate odds'}).click();
+  await expect(page.getByRole('status')).toHaveText('Calculation complete.');
+  await expect(page.locator('.primary-metric strong').first()).toHaveText('9.7509e-8%');
+  await expect(page.locator('.primary-metric small').first()).toHaveText('1 in 1.0255e+9');
+});

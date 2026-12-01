@@ -9,6 +9,8 @@ End City Loot Odds is a client-side calculator for enchanted equipment found in 
 
 The application runs entirely in the browser with bundled data and a cancellable Web Worker. It uses no API key or backend. This is an unofficial Minecraft community project.
 
+![Calculator showing the odds and level breakdown for a diamond sword](docs/calculator.png)
+
 ## Run locally
 
 Requires Node.js 22+ (CI uses 24). The application itself has no runtime dependencies.

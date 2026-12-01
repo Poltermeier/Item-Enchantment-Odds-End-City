@@ -2,7 +2,7 @@
 
 The data validation checks the target version, ship chest count, both pool weights and roll providers, all 14 enchanted entries, the 20–39 inclusive range, tag closure, valid cost definitions, and the availability of candidates for every item.
 
-The Node suites verify normalized modified-level distributions, float rounding in the sampler, inclusive cost checks, rank selection, incompatibilities, selection order and stopping rules, multiple loot pools, small-probability stability, state limits, and mode/order invariants. A separate complete path enumerator validates against hand-calculated examples and the optimized state recurrence. The Chromium suite tests item selection, compatibility filtering, recalculation in both modes, malformed links, the mobile layout, and worker errors and cancellation. The test server mounts the deployable files under the GitHub Pages repository path.
+The Node suites verify normalized modified-level distributions, float rounding in the sampler, inclusive cost checks, rank selection, incompatibilities, selection order and stopping rules, multiple loot pools, small-probability stability, state limits, and mode/order invariants. A separate complete path enumerator validates against hand-calculated examples and the optimized state recurrence. The Chromium suite tests item selection, compatibility filtering, recalculation in both modes, malformed links, the mobile layout, worker errors and cancellation, and sharing a rare nonzero result. The test server mounts the deployable files under the GitHub Pages repository path.
 
 ## Independent JavaScript simulation
 
