@@ -32,6 +32,9 @@ test('loads all item choices, filters conflicting enchants and recalculates both
   await expect(page.locator('#enchantment option[value=sharpness]')).toHaveCount(0);
   await page.getByRole('button', {name: 'Calculate odds'}).click();
   await expect(page.getByRole('status')).toHaveText('Calculation complete.');
+  await expect(page.locator('#results .metric')).toHaveCount(4);
+  await expect(page.locator('#results .primary-metric')).toContainText('Per treasure chest');
+  await expect(page.getByText('Per End Ship', {exact: true})).toHaveCount(0);
   const exact = parseFloat(await page.locator('.primary-metric strong').first().textContent());
   await page.getByText('Calculation breakdown').click();
   await expect(page.locator('.chart span')).toHaveCount(20);

@@ -38,7 +38,6 @@ export function renderResult(result, query, range, metadata) {
   const grid = document.querySelector('#results');
   const metrics = [
     ['Per treasure chest', result.chest, true],
-    ['Per End Ship', result.ship, true],
     ...result.pools.flatMap(({p, base, conditional}, i, pools) => {
       const prefix = pools.length > 1 ? `Pool ${i + 1} · ` : '';
       return [[prefix + 'Per loot draw', p], [prefix + 'Base item per draw', base], [prefix + 'Enchantments given item', conditional]];
@@ -76,8 +75,8 @@ export function renderResult(result, query, range, metadata) {
         Object.entries(profile.weights).sort().map(([id, weight]) => [name(id), weight]), 'Enchantment weights')),
       node('p', `The float approximation can change conditional odds by at most ${percent(profile.modelError)} in absolute terms under the independent random draw model. In At Least mode, an order ends as soon as the last requirement is met.`, 'hint breakdown-title'));
   }
-  if (result.analysis.length) detail.append(node('p', 'Weighted selection paths are summed at each modified level. Chest odds average over the possible roll counts. Ship odds combine two independent chests.', 'hint'));
-  else detail.append(node('p', 'This item is drawn directly from the loot pool without an enchantment roll. Chest odds average over the possible roll counts. Ship odds combine two independent chests.', 'hint'));
+  if (result.analysis.length) detail.append(node('p', 'Weighted selection paths are summed at each modified level. Chest odds average over the possible roll counts.', 'hint'));
+  else detail.append(node('p', 'This item is drawn directly from the loot pool without an enchantment roll. Chest odds average over the possible roll counts.', 'hint'));
   const source = node('a', 'Algorithm and data sources');
   source.href = 'https://github.com/Poltermeier/Item-Enchantment-Odds-End-City/blob/main/docs/ALGORITHM.md';
   detail.append(source);
